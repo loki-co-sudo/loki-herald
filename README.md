@@ -37,6 +37,7 @@ npm run dev              # http://localhost:5173
 | --- | --- |
 | `npm run dev` | 開発サーバー |
 | `npm run collect:local` | ローカルで実際にRSSを取得し `.local/news.json` に保存 |
+| `npm run icons` | `design/icon-source.png` からfavicon・PWAアイコン各サイズを再生成 |
 | `npm run typecheck` | 型チェック |
 | `npm run test` | ユニットテスト(Vitest) |
 | `npm run build` | 本番ビルド |

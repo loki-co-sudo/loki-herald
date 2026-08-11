@@ -104,6 +104,11 @@ src/
   components/       ArticleCard / CategorySection / TabBar(画面下固定のジャンル切り替え)
 scripts/collect-local.ts  ローカルで実際にRSSを取りに行き .local/news.json を書く
                           (`npm run collect:local`。vite devの/api/newsモックが読む)
+scripts/generate-icons.mjs  design/icon-source.png から favicon・PWAアイコン各サイズを書き出す
+                            (`npm run icons`)
+design/icon-source.png    アイコンの元絵(正方形、732x732)。2026-08-12 ユーザーがChatGPTで
+                          生成したカラスのイラストを採用。差し替えたらこのファイルを
+                          置き換えて `npm run icons` を実行する
 ```
 
 ## 守ること

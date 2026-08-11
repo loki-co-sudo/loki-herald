@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "verify": "npm run typecheck && npm run test && npm run build",
-    "collect:local": "tsx --env-file-if-exists=.env scripts/collect-local.ts"
+    "collect:local": "tsx --env-file-if-exists=.env scripts/collect-local.ts",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0",
@@ -29,6 +30,7 @@
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.0.4",
     "jsdom": "^27.0.0",
+    "sharp": "^0.35.3",
     "tsx": "^4.19.2",
     "typescript": "^5.9.3",
     "vite": "^7.1.9",

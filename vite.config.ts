@@ -37,7 +37,7 @@ export default defineConfig({
     mockNewsApi(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'Loki Huginn',
         short_name: 'Huginn',
@@ -47,13 +47,12 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0f1115',
-        theme_color: '#0f1115',
-        // ラスターアイコン(PNG)は未用意。SVG1枚で any/maskable 両方をまかなう(MVP方針)。
-        // 本格的なアイコンを作ったら zenbu の `npm run icons` 相当のスクリプトに置き換える。
+        background_color: '#141417',
+        theme_color: '#141417',
         icons: [
-          { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
-          { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' },
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
