@@ -1,0 +1,31 @@
+import type { Article } from '@shared/types';
+
+function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat('ja-JP', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(iso));
+}
+
+export function ArticleCard({ article }: { article: Article }) {
+  const isPriority = article.matchedKeywords.length > 0;
+
+  return (
+    <li className={`article-card${isPriority ? ' priority' : ''}`}>
+      <a href={article.url} target="_blank" rel="noreferrer">
+        {article.title}
+      </a>
+      <div className="article-meta">
+        <span>{article.source}</span>
+        <span>{formatDate(article.publishedAt)}</span>
+        {article.matchedKeywords.map((keyword) => (
+          <span key={keyword} className="keyword-tag">
+            {keyword}
+          </span>
+        ))}
+      </div>
+    </li>
+  );
+}

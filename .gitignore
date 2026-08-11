@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dist-ssr/
+dev-dist/
+*.local
+.local/
+
+# editors / OS
+.DS_Store
+.idea/
+*.swp
+
+# env
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Claude Code のローカル設定（.claude/settings.json は共有する）
+.claude/settings.local.json
