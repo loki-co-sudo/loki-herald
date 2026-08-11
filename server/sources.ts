@@ -1,4 +1,4 @@
-import type { NewsCategory } from '../shared/types';
+import type { NewsCategory } from '../shared/types.js';
 
 export interface FeedSource {
   name: string;

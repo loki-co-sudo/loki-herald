@@ -1,5 +1,5 @@
 import { list } from '@vercel/blob';
-import type { NewsDigest } from '../shared/types';
+import type { NewsDigest } from '../shared/types.js';
 
 const EMPTY_DIGEST: NewsDigest = { updatedAt: null, articles: [] };
 

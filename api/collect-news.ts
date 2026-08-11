@@ -1,5 +1,5 @@
 import { put } from '@vercel/blob';
-import { collectArticles, type CollectOptions } from '../server/collect';
+import { collectArticles, type CollectOptions } from '../server/collect.js';
 
 function resolveTranslatorConfig(): CollectOptions['translator'] {
   const apiKey = process.env.AZURE_TRANSLATOR_KEY;

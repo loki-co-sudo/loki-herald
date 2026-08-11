@@ -1,8 +1,8 @@
 import Parser from 'rss-parser';
-import { FEED_SOURCES } from './sources';
-import { translateToJapanese, type AzureTranslatorConfig } from './translate';
-import { applyTitleTranslations, dedupeArticles, filterRecent, sortByPublishedDateDesc, toArticle } from './transform';
-import type { Article, NewsDigest } from '../shared/types';
+import { FEED_SOURCES } from './sources.js';
+import { translateToJapanese, type AzureTranslatorConfig } from './translate.js';
+import { applyTitleTranslations, dedupeArticles, filterRecent, sortByPublishedDateDesc, toArticle } from './transform.js';
+import type { Article, NewsDigest } from '../shared/types.js';
 
 const parser = new Parser();
 

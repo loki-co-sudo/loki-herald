@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { PRIORITY_KEYWORDS } from '../shared/keywords';
-import type { Article, NewsCategory } from '../shared/types';
+import { PRIORITY_KEYWORDS } from '../shared/keywords.js';
+import type { Article, NewsCategory } from '../shared/types.js';
 
 export function hashId(url: string): string {
   return createHash('sha256').update(url).digest('hex').slice(0, 16);
