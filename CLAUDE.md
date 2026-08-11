@@ -146,13 +146,15 @@ design/icon-source.png    アイコンの元絵(正方形、732x732)。2026-08-1
 
 > `git init` 済み。ブランチは `main`、リモートは `origin`
 > (`github.com/loki-co-sudo/Loki-Huginn`、private)が設定済み。
-> AI は `git push` / `git remote` を勝手に実行しないこと。push はユーザーが明示的に
-> 許可したときだけ(`git init` / `git add` / ローカルの `commit` はAIが行ってよい)。
+> **`git push` は毎回の確認なしでAIが行ってよい**(2026-08-12 ユーザー確定:
+> 「今後、俺に確認しなくていいよ」)。`git remote` の変更(リモート先そのものを
+> 差し替える等)は別途相談する。
 
 - コミットメッセージは**英語のプレフィックス** + **日本語の説明**。
   - `feat:` / `fix:` / `chore:` / `docs:` / `refactor:` / `test:` / `style:`
 - `npm run verify` が通っていないコミットは作らない。
 - `main` に直接コミットしてよい(個人プロジェクトのため)。
+- 実装タスクが一区切りついたら、確認を挟まず `commit` → `push` まで行ってよい。
 
 ## デプロイ
 
