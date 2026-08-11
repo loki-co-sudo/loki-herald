@@ -122,7 +122,8 @@ scripts/collect-local.ts  ローカルで実際にRSSを取りに行き .local/n
 
 ## Git
 
-> `git init` 済み。ブランチは `main`。リモートは未設定。
+> `git init` 済み。ブランチは `main`、リモートは `origin`
+> (`github.com/loki-co-sudo/Loki-Huginn`、private)が設定済み。
 > AI は `git push` / `git remote` を勝手に実行しないこと。push はユーザーが明示的に
 > 許可したときだけ(`git init` / `git add` / ローカルの `commit` はAIが行ってよい)。
 
