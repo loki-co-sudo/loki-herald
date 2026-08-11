@@ -1,5 +1,13 @@
 import { put } from '@vercel/blob';
-import { collectArticles } from '../server/collect';
+import { collectArticles, type CollectOptions } from '../server/collect';
+
+function resolveTranslatorConfig(): CollectOptions['translator'] {
+  const apiKey = process.env.AZURE_TRANSLATOR_KEY;
+  if (!apiKey) return undefined;
+
+  const region = process.env.AZURE_TRANSLATOR_REGION;
+  return region ? { apiKey, region } : { apiKey };
+}
 
 // Vercel Cron(vercel.json)が毎日1回このエンドポイントをGETで叩く。
 // CRON_SECRETが設定されている場合、Vercelは自動で `Authorization: Bearer <値>` を付与する。
@@ -13,7 +21,8 @@ export default {
       }
     }
 
-    const digest = await collectArticles();
+    const translator = resolveTranslatorConfig();
+    const digest = await collectArticles(translator ? { translator } : {});
 
     await put('news/latest.json', JSON.stringify(digest), {
       access: 'public',

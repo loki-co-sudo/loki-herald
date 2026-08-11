@@ -11,12 +11,14 @@ function formatDate(iso: string): string {
 
 export function ArticleCard({ article }: { article: Article }) {
   const isPriority = article.matchedKeywords.length > 0;
+  const heading = article.titleJa ?? article.title;
 
   return (
     <li className={`article-card${isPriority ? ' priority' : ''}`}>
       <a href={article.url} target="_blank" rel="noreferrer">
-        {article.title}
+        {heading}
       </a>
+      {article.titleJa && <p className="original-title">{article.title}</p>}
       <div className="article-meta">
         <span>{article.source}</span>
         <span>{formatDate(article.publishedAt)}</span>

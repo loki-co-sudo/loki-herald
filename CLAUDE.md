@@ -17,6 +17,11 @@
 - `shared/keywords.ts` の `PRIORITY_KEYWORDS` が、収集時のタグ付けと画面上の優先表示
   (該当記事を先頭に出す・タグを表示する)の**両方に使われる唯一の一覧**。
   ソース(フィード)を増減する場合は `server/sources.ts` を編集する。
+- 記事タイトルは Azure Translator(無料枠F0、月200万文字・毎月リセット)で日本語訳する
+  (2026-08-12 ユーザー確定。要約・本文までは訳さない — コスト試算の結果、全文翻訳は
+  無料枠を超え月数千〜2万円規模の課金になる見込みだったため、タイトルのみに絞った)。
+  `AZURE_TRANSLATOR_KEY` 未設定時は翻訳をスキップし原文英語のまま表示する
+  (エラーにはしない。`server/translate.ts` の `translateToJapanese()`)。
 
 ## 技術スタック
 
@@ -26,6 +31,7 @@
 | UI | React 19 + TypeScript (strict) | ルーティングなし(単一画面) |
 | PWA | vite-plugin-pwa | `autoUpdate`。オフライン時は前回取得分の `/api/news` レスポンスを表示 |
 | RSS/Atom取得 | rss-parser | `server/collect.ts` |
+| タイトル翻訳 | Azure Translator (REST API、SDK未使用) | `server/translate.ts`。キー未設定なら翻訳スキップ |
 | 保存先 | Vercel Blob | `news/latest.json` を毎日上書き(`allowOverwrite: true`) |
 | 定期実行 | Vercel Cron | `vercel.json` の `crons`。1日1回、`0 22 * * *`(UTC) = 日本時間 朝7時 |
 | ユニットテスト | Vitest + Testing Library | |
@@ -88,6 +94,7 @@ server/         収集ロジック本体(Node専用。api/ から呼ばれる共
   sources.ts       フィード一覧(★ ソースを増減するときはここ)
   collect.ts       全フィードを並行取得して1つのNewsDigestにまとめる
   transform.ts     純関数群(キーワードマッチ・重複除去・ソート)。ユニットテスト対象
+  translate.ts     Azure Translatorへのバッチ翻訳呼び出し(失敗時はnullで埋めて継続)
 shared/         フロント・サーバー両方から使う型と設定
   types.ts         Article / NewsDigest の型定義
   keywords.ts       ★ 優先表示キーワード一覧
@@ -141,7 +148,10 @@ Vercelにデプロイする。デプロイ前に以下がユーザー側の作�
    自動で環境変数に入る)。
 3. 環境変数 `CRON_SECRET` に16文字以上のランダムな文字列を設定する
    (`/api/collect-news` を誰でも叩けないようにするため)。
-4. デプロイ後、`vercel.json` の `crons` 設定に従って毎日1回自動収集が走る。
+4. (任意)タイトルの日本語訳を有効にするなら `AZURE_TRANSLATOR_KEY`
+   (取得手順は README.md 参照。アカウント作成が要るためユーザー自身が行う)を設定する。
+   未設定でもエラーにはならず、タイトルが英語のまま表示されるだけ。
+5. デプロイ後、`vercel.json` の `crons` 設定に従って毎日1回自動収集が走る。
    初回だけ手動で `/api/collect-news` にPOST/GETして動作確認するとよい
    (`CRON_SECRET` を設定した場合は `Authorization: Bearer <値>` が必要)。
 

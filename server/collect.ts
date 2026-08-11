@@ -1,11 +1,17 @@
 import Parser from 'rss-parser';
 import { FEED_SOURCES } from './sources';
-import { dedupeArticles, filterRecent, sortByPublishedDateDesc, toArticle } from './transform';
+import { translateToJapanese, type AzureTranslatorConfig } from './translate';
+import { applyTitleTranslations, dedupeArticles, filterRecent, sortByPublishedDateDesc, toArticle } from './transform';
 import type { Article, NewsDigest } from '../shared/types';
 
 const parser = new Parser();
 
-export async function collectArticles(): Promise<NewsDigest> {
+export interface CollectOptions {
+  /** 未指定ならタイトルの日本語訳は行わない(原文英語のまま) */
+  translator?: AzureTranslatorConfig;
+}
+
+export async function collectArticles(options: CollectOptions = {}): Promise<NewsDigest> {
   const results = await Promise.allSettled(
     FEED_SOURCES.map(async (source) => {
       const feed = await parser.parseURL(source.url);
@@ -25,8 +31,18 @@ export async function collectArticles(): Promise<NewsDigest> {
     }
   }
 
+  let finalArticles = sortByPublishedDateDesc(filterRecent(dedupeArticles(articles)));
+
+  if (options.translator) {
+    const translations = await translateToJapanese(
+      finalArticles.map((article) => article.title),
+      options.translator,
+    );
+    finalArticles = applyTitleTranslations(finalArticles, translations);
+  }
+
   return {
     updatedAt: new Date().toISOString(),
-    articles: sortByPublishedDateDesc(filterRecent(dedupeArticles(articles))),
+    articles: finalArticles,
   };
 }

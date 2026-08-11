@@ -11,7 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "verify": "npm run typecheck && npm run test && npm run build",
-    "collect:local": "tsx scripts/collect-local.ts"
+    "collect:local": "tsx --env-file-if-exists=.env scripts/collect-local.ts"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0",

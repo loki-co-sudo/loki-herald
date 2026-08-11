@@ -15,6 +15,7 @@ AI関連ニュースと情報セキュリティ全般のニュースを、毎日
     (AIに絞らず、フィードの内容をそのまま全部拾う)
 - `ChatGPT` / `Claude` / `Gemini` などのキーワードにマッチした記事は、一覧の先頭に
   優先表示される。キーワードは `shared/keywords.ts` で自由に編集できる。
+- 記事タイトルはAzure Translatorで日本語に自動翻訳される(未設定の場合は英語のまま表示)。
 - オフライン時は前回取得できた分をそのまま表示する(Service Workerでキャッシュ)。
 
 ## 動かす(ローカル開発)
@@ -53,6 +54,34 @@ npm run dev              # http://localhost:5173
 
 無料枠(Hobbyプラン)の範囲で運用できる想定:
 Cronは1日1回まで無料、Blobストレージは1GBまで無料(2026年8月時点)。
+
+## タイトルの日本語訳(Azure Translator)
+
+タイトルの自動翻訳には[Azure Translator](https://azure.microsoft.com/products/ai-services/ai-translator)の
+無料枠(F0: 月200万文字まで無料、毎月リセット)を使う。**APIキーの取得はアカウント作成が
+必要なため、自分で行うこと**(AIエージェントには代行させられない)。
+
+1. [Azureポータル](https://portal.azure.com)にMicrosoftアカウントでサインインする
+   (アカウントが無ければ作成する)。
+2. **この直接リンクから作成画面を開く**:
+   https://portal.azure.com/#create/Microsoft.CognitiveServicesTextTranslation
+
+   (Azureは「Microsoft Foundry」という枠組みに再編されていて、通常の検索窓に
+   「translator」と入れても目的のリソースが分かりにくい。検索結果に出てくる
+   「AI Easy Translator」「Video Subtitle Translator API」等は**サードパーティの
+   別商品**なので選ばないこと。上の直接リンクなら公式のTranslator作成フォームに入れる。)
+3. 作成画面で以下を設定する。
+   - **価格レベル(Pricing tier)は必ず `Free F0` を選ぶ**(デフォルトが有料になっていないか確認)。
+   - リージョン(Region)は **`Global`** を選ぶと、後述の `AZURE_TRANSLATOR_REGION` の設定が不要になって楽。
+4. 「確認および作成」→「作成」でデプロイする。完了したら「リソースに移動」。
+5. 左側メニューの「リソース管理」→「キーとエンドポイント」を開き、`キー1` をコピーする。
+6. `.env`(`.env.example` をコピーして作る)に `AZURE_TRANSLATOR_KEY` として貼り付ける。
+   リージョンを `Global` 以外にした場合は `AZURE_TRANSLATOR_REGION` にそのリージョン名
+   (例: `japaneast`)も設定する。
+7. Vercelにデプロイする場合は、同じ2つの値をVercelダッシュボードの環境変数にも設定する。
+
+キー未設定のままでもアプリは正常に動く(タイトルが英語のまま表示されるだけ)ので、
+翻訳は後から有効化してもよい。
 
 ## ニュースソース・キーワードのカスタマイズ
 

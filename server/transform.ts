@@ -70,3 +70,17 @@ export function filterRecent(articles: readonly Article[], now: Date = new Date(
   const cutoff = now.getTime() - windowHours * 60 * 60 * 1000;
   return articles.filter((article) => new Date(article.publishedAt).getTime() >= cutoff);
 }
+
+/**
+ * `translateToJapanese()` の結果(記事と同じ並び順の配列)を記事へ反映する。
+ * null(翻訳できなかった)や空文字の要素は無視し、その記事は原文タイトルのまま残す。
+ */
+export function applyTitleTranslations(
+  articles: readonly Article[],
+  translations: readonly (string | null)[],
+): Article[] {
+  return articles.map((article, index) => {
+    const titleJa = translations[index];
+    return titleJa ? { ...article, titleJa } : article;
+  });
+}

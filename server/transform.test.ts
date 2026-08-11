@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { dedupeArticles, filterRecent, hashId, matchKeywords, sortByPublishedDateDesc, toArticle } from './transform';
+import {
+  applyTitleTranslations,
+  dedupeArticles,
+  filterRecent,
+  hashId,
+  matchKeywords,
+  sortByPublishedDateDesc,
+  toArticle,
+} from './transform';
 import type { Article } from '../shared/types';
 
 describe('hashId', () => {
@@ -93,5 +101,21 @@ describe('filterRecent', () => {
   it('windowHoursより古い記事は除外する(フィードが返す過去アーカイブ対策)', () => {
     const old = makeArticle({ id: 'old', publishedAt: '2026-01-01T00:00:00.000Z' });
     expect(filterRecent([old], now, 48)).toEqual([]);
+  });
+});
+
+describe('applyTitleTranslations', () => {
+  it('同じ位置の翻訳結果をtitleJaとして反映する', () => {
+    const articles = [makeArticle({ id: 'a', title: 'Hello' }), makeArticle({ id: 'b', title: 'World' })];
+    const result = applyTitleTranslations(articles, ['こんにちは', '世界']);
+    expect(result[0]?.titleJa).toBe('こんにちは');
+    expect(result[1]?.titleJa).toBe('世界');
+  });
+
+  it('nullや空文字の場合はtitleJaを付けない(原文タイトルのまま)', () => {
+    const articles = [makeArticle({ id: 'a' }), makeArticle({ id: 'b' })];
+    const result = applyTitleTranslations(articles, [null, '']);
+    expect(result[0]).not.toHaveProperty('titleJa');
+    expect(result[1]).not.toHaveProperty('titleJa');
   });
 });
