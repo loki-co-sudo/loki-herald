@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import type { NewsDigest } from '@shared/types';
@@ -14,6 +15,22 @@ const digest: NewsDigest = {
       category: 'release',
       publishedAt: '2026-08-11T00:00:00.000Z',
       matchedKeywords: ['Claude'],
+    },
+  ],
+};
+
+const multiCategoryDigest: NewsDigest = {
+  updatedAt: '2026-08-11T00:00:00.000Z',
+  articles: [
+    ...digest.articles,
+    {
+      id: 'b',
+      title: 'ランサムウェア被害が拡大',
+      url: 'https://example.com/b',
+      source: 'BleepingComputer',
+      category: 'security',
+      publishedAt: '2026-08-11T00:00:00.000Z',
+      matchedKeywords: [],
     },
   ],
 };
@@ -47,5 +64,23 @@ describe('App', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
     render(<App />);
     expect(await screen.findByText(/取得に失敗/)).toBeInTheDocument();
+  });
+
+  it('タブを切り替えると別カテゴリの記事だけが表示される', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(multiCategoryDigest) }),
+    );
+    const user = userEvent.setup();
+    render(<App />);
+
+    // 既定タブ(release)ではセキュリティの記事は見えない
+    await screen.findByText('Claudeの新機能');
+    expect(screen.queryByText('ランサムウェア被害が拡大')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /セキュリティ/ }));
+
+    expect(await screen.findByText('ランサムウェア被害が拡大')).toBeInTheDocument();
+    expect(screen.queryByText('Claudeの新機能')).not.toBeInTheDocument();
   });
 });

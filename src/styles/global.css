@@ -33,7 +33,8 @@ a {
 .page {
   max-width: 720px;
   margin: 0 auto;
-  padding: 24px 16px 64px;
+  /* 下固定のタブバー(.tab-bar)の高さぶん、コンテンツが隠れないよう余白を確保する */
+  padding: 24px 16px calc(88px + env(safe-area-inset-bottom));
 }
 
 .header {
@@ -119,4 +120,52 @@ a {
   color: var(--text-dim);
   padding: 32px 0;
   text-align: center;
+}
+
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  /* iPhoneのホームインジケーターなど、画面下の安全領域を避ける */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  /* タップ領域は44px以上を確保する(指で押しやすいスマホUIの基本) */
+  min-height: 56px;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tab-button.active {
+  color: var(--accent);
+}
+
+.tab-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.tab-label {
+  font-size: 0.7rem;
+}
+
+.tab-count {
+  font-size: 0.65rem;
+  color: inherit;
+  opacity: 0.75;
 }

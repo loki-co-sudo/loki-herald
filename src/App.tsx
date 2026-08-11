@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { NewsDigest } from '@shared/types';
-import { CATEGORY_ORDER, groupByCategory } from '@/lib/rank';
+import type { NewsCategory, NewsDigest } from '@shared/types';
+import { groupByCategory } from '@/lib/rank';
 import { CategorySection } from '@/components/CategorySection';
+import { TabBar } from '@/components/TabBar';
 
 type Status = 'loading' | 'ready' | 'error';
 
@@ -16,6 +17,7 @@ function formatUpdatedAt(iso: string | null): string {
 export function App() {
   const [digest, setDigest] = useState<NewsDigest | null>(null);
   const [status, setStatus] = useState<Status>('loading');
+  const [activeCategory, setActiveCategory] = useState<NewsCategory>('release');
 
   useEffect(() => {
     let cancelled = false;
@@ -55,9 +57,20 @@ export function App() {
         <p className="empty-state">まだニュースが収集されていません。次回の自動収集をお待ちください。</p>
       )}
 
-      {status === 'ready' &&
-        groups &&
-        CATEGORY_ORDER.map((category) => <CategorySection key={category} category={category} articles={groups[category]} />)}
+      {status === 'ready' && groups && digest && digest.articles.length > 0 && (
+        <>
+          <CategorySection category={activeCategory} articles={groups[activeCategory]} />
+          <TabBar
+            active={activeCategory}
+            onChange={setActiveCategory}
+            counts={{
+              release: groups.release.length,
+              dev: groups.dev.length,
+              security: groups.security.length,
+            }}
+          />
+        </>
+      )}
     </div>
   );
 }

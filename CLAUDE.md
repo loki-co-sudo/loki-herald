@@ -101,7 +101,7 @@ shared/         フロント・サーバー両方から使う型と設定
 src/
   App.tsx          画面本体。/api/news を取得してカテゴリ別に表示
   lib/rank.ts       純関数(カテゴリ分け・優先度ソート)
-  components/       ArticleCard / CategorySection
+  components/       ArticleCard / CategorySection / TabBar(画面下固定のジャンル切り替え)
 scripts/collect-local.ts  ローカルで実際にRSSを取りに行き .local/news.json を書く
                           (`npm run collect:local`。vite devの/api/newsモックが読む)
 ```
@@ -119,6 +119,12 @@ scripts/collect-local.ts  ローカルで実際にRSSを取りに行き .local/n
 5. **フィードを追加/削除したら `server/sources.ts` の1箇所だけ直す。**
 6. **ユーザーのデータを外部に送らない。** このアプリが外部に投げる通信は「RSS取得」
    「Vercel Blobへの保存」のみ。分析・トラッキングを勝手に足さない。
+7. **`api/`・`server/`・`shared/` の相対importには`.js`拡張子を明記する。**
+   (例: `from '../shared/types.js'`)。Vercel Functions(Node.js ESM)は拡張子なしの
+   相対importを解決できず、`Error [ERR_MODULE_NOT_FOUND]`で本番が500になる
+   (2026-08-12に実際に発生・修正した不具合)。`src/`側はViteがバンドルするので対象外。
+8. **スマホでの押しやすさを優先する。** タップ領域(ボタン等)は最低44px四方を確保する。
+   このアプリはスマホでの利用を主眼に置いている(2026-08-12 タブUI導入時にユーザー確定)。
 
 ## ユーザーとの進め方
 
