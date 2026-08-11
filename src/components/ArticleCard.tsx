@@ -1,4 +1,5 @@
 import type { Article } from '@shared/types';
+import { toPreferredBrowserUrl } from '@/lib/links';
 
 function formatDate(iso: string): string {
   return new Intl.DateTimeFormat('ja-JP', {
@@ -15,7 +16,7 @@ export function ArticleCard({ article }: { article: Article }) {
 
   return (
     <li className={`article-card${isPriority ? ' priority' : ''}`}>
-      <a href={article.url} target="_blank" rel="noreferrer">
+      <a href={toPreferredBrowserUrl(article.url)} target="_blank" rel="noreferrer">
         {heading}
       </a>
       {article.titleJa && <p className="original-title">{article.title}</p>}
