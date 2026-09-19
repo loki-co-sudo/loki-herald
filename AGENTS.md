@@ -1,4 +1,4 @@
-# CLAUDE.md — Loki-Huginn
+# AGENTS.md — Loki-Huginn
 
 このリポジトリで作業するAIエージェント向けの指示書。**作業を始める前に必ず全部読むこと。**
 
@@ -179,4 +179,4 @@ Vercelにデプロイする。デプロイ前に以下がユーザー側の作�
 
 機能追加やバグ修正が一区切りして `npm run verify` が通ったら、`~/projects/Loki-Saga`
 (技術記事の下書きリポジトリ)への記事化を聞かれなくても提案してよい。公開の可否は必ず
-チャットで確認する(このリポジトリのpush方針とは別枠)。詳細は `Loki-Saga/CLAUDE.md` 参照。
+チャットで確認する(このリポジトリのpush方針とは別枠)。詳細は `Loki-Saga/AGENTS.md` 参照。
