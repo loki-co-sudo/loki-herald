@@ -1,11 +1,13 @@
-# AGENTS.md — Loki-Huginn
+# AGENTS.md — Loki Herald
 
 このリポジトリで作業するAIエージェント向けの指示書。**作業を始める前に必ず全部読むこと。**
 
 ## このアプリ
 
-`Loki-Huginn` は、AI関連ニュースと情報セキュリティ全般のニュースを毎日自動収集して
-表示するPWA。名前の由来はオーディンの使い、フギン(Huginn)。
+`loki-herald`(旧名 `Loki-Huginn`。同じ作者の別プロジェクト `huginn`(セキュリティ観測+
+LLM判断CLI)と紛らわしかったため2026-09-21にリポジトリごと改名)は、AI関連ニュースと
+情報セキュリティ全般のニュースを毎日自動収集して表示するPWA。名前の由来は
+「報せを運ぶ者(Herald)」。
 
 - 収集は1日1回、Vercel Cronがサーバー側で実行する。フロントエンドは収集結果のJSONを
   読んで表示するだけの薄いクライアント。
@@ -145,7 +147,7 @@ design/icon-source.png    アイコンの元絵(正方形、732x732)。2026-08-1
 ## Git
 
 > `git init` 済み。ブランチは `main`、リモートは `origin`
-> (`github.com/loki-co-sudo/Loki-Huginn`、private)が設定済み。
+> (`github.com/loki-co-sudo/loki-herald`、private)が設定済み。
 > **`git push` は毎回の確認なしでAIが行ってよい**(2026-08-12 ユーザー確定:
 > 「今後、俺に確認しなくていいよ」)。`git remote` の変更(リモート先そのものを
 > 差し替える等)は別途相談する。
