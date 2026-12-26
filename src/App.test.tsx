@@ -55,6 +55,13 @@ describe('App', () => {
     expect(await screen.findByText('Claudeの新機能')).toBeInTheDocument();
   });
 
+  it('概要がある記事は概要も表示する', async () => {
+    const withSummary = { ...digest, articles: digest.articles.map((a) => ({ ...a, summary: '新機能の概要文' })) };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(withSummary) }));
+    render(<App />);
+    expect(await screen.findByText('新機能の概要文')).toBeInTheDocument();
+  });
+
   it('カテゴリ見出しを表示する', async () => {
     render(<App />);
     expect(await screen.findByText(/モデル・製品リリース/)).toBeInTheDocument();

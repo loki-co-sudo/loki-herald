@@ -31,6 +31,11 @@ export async function collectArticles(options: CollectOptions = {}): Promise<New
     }
   }
 
+  // 全滅時に空のダイジェストを返すと、保存済みのニュースが空で上書きされてしまう
+  if (results.every((result) => result.status === 'rejected')) {
+    throw new Error('すべてのフィードの取得に失敗したため、収集を中止しました');
+  }
+
   let finalArticles = sortByPublishedDateDesc(filterRecent(dedupeArticles(articles)));
 
   if (options.translator) {

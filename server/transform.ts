@@ -30,7 +30,9 @@ export function toArticle(
   if (!url || !title) return null;
 
   const publishedAt = item.isoDate ?? item.pubDate ?? now.toISOString();
-  const summary = item.contentSnippet?.trim().slice(0, 280);
+  const snippet = item.contentSnippet?.trim();
+  // hnrss.org の概要はURLとポイント数の羅列で、読む価値がないため捨てる
+  const summary = snippet?.startsWith('Article URL:') ? undefined : snippet?.slice(0, 280);
 
   return {
     id: hashId(url),

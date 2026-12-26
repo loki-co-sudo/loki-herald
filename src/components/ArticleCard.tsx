@@ -20,6 +20,7 @@ export function ArticleCard({ article }: { article: Article }) {
         {heading}
       </a>
       {article.titleJa && <p className="original-title">{article.title}</p>}
+      {article.summary && <p className="article-summary">{article.summary}</p>}
       <div className="article-meta">
         <span>{article.source}</span>
         <span>{formatDate(article.publishedAt)}</span>

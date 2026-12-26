@@ -97,6 +97,18 @@ a {
   color: var(--text-dim);
 }
 
+.article-summary {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
 .article-meta {
   margin-top: 6px;
   font-size: 0.8rem;

@@ -39,8 +39,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Loki Huginn',
-        short_name: 'Huginn',
+        name: 'Loki Herald',
+        short_name: 'Herald',
         description: '毎日AI関連ニュースを自動収集して表示するPWA',
         lang: 'ja',
         start_url: '/',

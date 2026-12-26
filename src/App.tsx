@@ -47,7 +47,7 @@ export function App() {
   return (
     <div className="page">
       <header className="header">
-        <h1>Loki Huginn</h1>
+        <h1>Loki Herald</h1>
         <p className="updated-at">{status === 'ready' ? formatUpdatedAt(digest?.updatedAt ?? null) : ''}</p>
       </header>
 
